@@ -1,8 +1,12 @@
-# Re-evaluation of LLM synonym-substitution steganography
+# Author-led reassessment of DeepStego
 
-Code and results of an independent re-evaluation of SynSteg, a linguistic steganography method in which a large language model writes a cover text and a table of synonyms, and this table is the secret key.
+This repository contains software, data and results from our reassessment of [DeepStego](https://doi.org/10.3390/computers14050165). Oleksandr Kuznetsov and Kyrylo Chernov co-authored the original article and contributed to this study. Our earlier description of the evaluation as independent was inaccurate.
 
-This repository accompanies the article "Trade-Offs in LLM Synonym-Substitution Steganography: Steganalysis, Machine-Text Detectors, Adaptive Key Selection and Key Cost" (O. Kuznetsov, K. Chernov, O. Smirnov, I. Ienina; submitted to *Computers*, MDPI). The original method is at https://github.com/po3na4skld/synsteg (commit f7709e6). This repository is a cleaned snapshot of the authors' working repository: working notes and drafts are not included.
+## Scope of the archive
+
+[Version 1.0.0 on Zenodo](https://doi.org/10.5281/zenodo.23846975) preserves the historical files. The manuscript title, journal reference and table numbers inside that snapshot refer to a working draft. For later analyses, use the materials accompanying the corresponding study. The original implementation is [SynSteg, revision f7709e6](https://github.com/po3na4skld/synsteg/tree/f7709e67cfa0f5ee60cbc4be8093b0c2c2f007aa).
+
+The 2,175 archived texts comprise 975 source records and 1,200 variants that reuse covers. Count a message as recovered only when the complete decoded bit string equals the request. In the 300 archived GPT-4o records all decoded strings were shorter than the requests. These records do not establish which trials underlie the recovery rate reported in the original article.
 
 ## Layout
 
@@ -12,11 +16,11 @@ This repository accompanies the article "Trade-Offs in LLM Synonym-Substitution 
 | `scripts/` | Command-line entry points of the audit and of the pilots |
 | `tests/` | Unit tests (`python -m pytest -q`) |
 | `paper/data/reports/` | Saved SynSteg records of the four series (DS-2023, GPT-4o, luna, Qwen3): message, cover, stego text, key, decoded message. Copied unchanged from github.com/po3na4skld/synsteg, commit f7709e6 |
-| `paper/data/artifacts/` | Sentence-level steganalysis corpora (DeepStego, 4331 pairs; GPT-4o, 1231 pairs) |
+| `paper/data/artifacts/` | Sentence-level steganalysis corpora (DS-2023, 4331 pairs; GPT-4o, 1231 pairs) |
 | `paper/scripts/`, `paper/results/` | Scripts and outputs of the article: protocol A/B summaries, replacement-rate sweep, interpretable detectors, key cost, ablation and transfer |
-| `results/reproduction-2026-10-22-verified/` | Decoding audit of all 2175 saved records (article Table 8) |
-| `results/neural-suite-2026-10-23/` | GPT-2 perplexity and detectors of machine-generated text (Table 10) |
-| `results/framed-interval-*` | The four seed-key pilots (Table 11) |
+| `results/reproduction-2026-10-22-verified/` | Decoding audit of all 2175 saved records |
+| `results/neural-suite-2026-10-23/` | GPT-2 perplexity and detectors of machine-generated text |
+| `results/framed-interval-*` | The four seed-key pilots |
 | `experiments/`, `configs/`, `resources/`, `artifacts/` | Pre-registered protocols, configurations and resource manifests of the pilots |
 | `data/source/` | The original SynSteg archive, stored in parts with SHA-256 checksums (see `ATTRIBUTION.md`) |
 
@@ -55,4 +59,4 @@ The original SynSteg code and the saved records in `paper/data/` keep their own 
 
 ## Citation
 
-See `CITATION.cff`. The archived release has a Zenodo DOI.
+See `CITATION.cff`. The persistent identifier for the archived release is [10.5281/zenodo.23846975](https://doi.org/10.5281/zenodo.23846975).
